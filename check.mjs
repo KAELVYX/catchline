@@ -96,6 +96,14 @@ test("says it's automated when asked", () => {
   assert.match(chat(["my sink leaks", "are you a real person?"]).replies[1], /automated text assistant/);
 });
 
+test("never makes up a job it wasn't told about", () => {
+  const { replies, lead } = chat(["How much do you charge?", "1420 Maple Ridge Dr"]);
+  assert.equal(lead.job, null);
+  assert.equal(lead.address, "1420 Maple Ridge Dr");
+  assert.match(replies[1], /What do you need a hand with/);
+  assert.equal(chat(["I need a quote for our new office"]).lead.job, "Quote for new office");
+});
+
 // 4. The small readers, one at a time.
 test("reads times", () => {
   const slots = makeSlots(TODAY); // Wed 23 am, Thu 24 pm, Sat 26 am, Mon 28 pm

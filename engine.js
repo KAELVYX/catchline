@@ -63,6 +63,7 @@ export const PATTERNS = {
   address:
     /\b\d{1,6}\s+[A-Za-z0-9.'\s]{2,40}?\b(st|street|dr|drive|ave|avenue|rd|road|ln|lane|blvd|ct|court|way|pl|place|cir|circle|pkwy|trl|trail|hwy)\b\.?/i,
   price: /\b(how much|costs?|prices?|pricing|charges?|fees?|expensive|quotes?|estimates?)\b/i,
+  quoteFor: /\b(quotes?|estimates?|prices?) (for|on) (?!(this|that|it|you|me|a visit)\b)\w+/i,
   trust: /\b(insur\w*|claims?|licen[sc]\w*|bonded|warrant\w*|guarantee\w*)\b/i,
   urgent:
     /\b(asap|emergency|urgent\w*|right now|right away|today|flood\w*|freezing|really cold|no heat|as early)\b/i,
@@ -97,6 +98,7 @@ export function jobTitle(text) {
       "",
     )
     .replace(/^(i|we)( would|.d)? ?(need|want|have|.ve got|got|like)( someone to| somebody to| to)?\s+/i, "")
+    .replace(/^(can|could|may) (i|we) (please )?(get|have)\s+/i, "")
     .replace(/^(there.s|there is|there are|it.s)\s+/i, "")
     .replace(/^(i|we) (can )?smell\s+/i, "smell of ")
     .replace(PATTERNS.address, "")
@@ -261,9 +263,11 @@ function writeReply(state, config, message) {
     if (message.photo && !text)
       return "Thanks for the photo! What\u2019s going on, so I can get the right person out to you?";
     if (PATTERNS.greeting.test(text)) return "Hi! What do you need a hand with?";
-    if (answer && !PATTERNS.broken.test(text) && !PATTERNS.task.test(text))
-      return answer + "What do you need a hand with?";
-    lead.job = config.script && text === config.script[0] ? config.job : jobTitle(text) || config.job;
+    const saysWhat = PATTERNS.broken.test(text) || PATTERNS.task.test(text) || PATTERNS.quoteFor.test(text);
+    if (answer && !saysWhat) return answer + "What do you need a hand with?";
+    lead.job = config.script && text === config.script[0] ? config.job : jobTitle(text) || null;
+    // An address on its own is useful, but it doesn't say what the visit is for.
+    if (!lead.job) return (address ? "Thanks, got the address. " : "") + "What do you need a hand with?";
     if (!answer)
       answer =
         lead.urgency === "high"

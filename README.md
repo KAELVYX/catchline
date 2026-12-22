@@ -6,6 +6,8 @@ This is an interactive demo of that product, played out live across three device
 
 **[Try it live](https://kaelvyx.github.io/catchline/)**
 
+[![The demo at the end of a run: the customer's texts, the booked visit in the business's calendar and the owner's notification](preview.jpg)](https://kaelvyx.github.io/catchline/)
+
 I spend a lot of my time on the phone for US and Canadian businesses, and missed calls are one of the easiest ways to lose a customer. I wanted to show the whole fix in under two minutes, without a slide deck.
 
 ## What you can do
@@ -31,7 +33,7 @@ The full walkthrough, written as a lesson, is in [HOW_IT_WORKS.md](HOW_IT_WORKS.
 
 ## Tests
 
-`node check.mjs` runs 17 checks. They cover a full booking for every kind of business, customers who answer out of order, times and addresses in different formats, and the rules that matter in real texting: safety first, STOP always works, and it says it's automated when asked.
+`node check.mjs` runs 18 checks. They cover a full booking for every kind of business, customers who answer out of order, times and addresses in different formats, and the rules that matter in real texting: safety first, STOP always works, and it says it's automated when asked.
 
 ## What it isn't
 

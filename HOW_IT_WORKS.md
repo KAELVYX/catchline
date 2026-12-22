@@ -147,7 +147,7 @@ Reading messages that look like something they aren't, such as "1 pm" being take
 A phone number provider tells my server about a missed call. The server sends the first text, passes each reply to `nextReply`, saves the lead in a database and books into the owner's calendar. In the US, businesses also have to register before they text customers from software.
 
 **How do you know it works?**
-17 checks play whole conversations and test each reader. One of them goes through a full year of dates to prove it never offers a Sunday or a holiday.
+18 checks play whole conversations and test each reader. One of them goes through a full year of dates to prove it never offers a Sunday or a holiday.
 
 ## 11. Exercises
 
