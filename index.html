@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catchline: missed-call text-back demo</title>
+    <meta
+      name="description"
+      content="An interactive demo of what happens when a business misses a call: the caller gets a text in seconds, the job gets sorted out, and a visit lands on the calendar."
+    />
+    <meta property="og:title" content="Catchline: missed-call text-back demo" />
+    <meta
+      property="og:description"
+      content="Watch a missed call turn into a booked visit across three devices, or text it yourself."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kaelvyx.github.io/catchline/" />
+    <meta property="og:image" content="https://kaelvyx.github.io/catchline/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23ff6b2c'/%3E%3Cpath d='M4 5h8v5H8l-2.5 2v-2H4z' fill='none' stroke='%231a0b04' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="top band">
+      <div class="wrap">
+        <div class="mark">
+          <span class="logo"
+            ><svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="#1a0b04"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 4.5h10v6H8l-3 2.5v-2.5H3z" /></svg></span
+          >Catchline
+        </div>
+        <button class="lnk" id="setupBtn" type="button">Set up for a business</button>
+        <button class="lnk" id="restart" type="button">Restart</button>
+      </div>
+    </header>
+
+    <section class="theater band">
+      <div class="wrap">
+        <div class="cap">
+          <h1 aria-label="Never lose a job to voicemail again.">
+            <span class="w"><span style="--i: 0">Never</span></span>
+            <span class="w"><span style="--i: 1">lose</span></span>
+            <span class="w"><span style="--i: 2">a</span></span>
+            <span class="w"><span style="--i: 3">job</span></span>
+            <span class="w"><span style="--i: 4">to</span></span>
+            <span class="w"><span style="--i: 5">voicemail</span></span>
+            <span class="w"><span style="--i: 6">again.</span></span>
+          </h1>
+          <p class="lede">
+            When a homeowner calls and nobody picks up, Catchline texts them back in seconds, sorts out the
+            job and books it on your calendar.
+          </p>
+          <div class="ctl">
+            <button class="btn p" id="play" type="button"><span class="pl"></span>Watch it work</button>
+            <button class="btn s" id="try" type="button">Try it yourself</button>
+          </div>
+          <ol class="rail" id="rail">
+            <li data-s="1" style="--i: 0">
+              <b>A homeowner calls</b><span><i>Your crew is on a roof and nobody can answer.</i></span>
+            </li>
+            <li data-s="2" style="--i: 1">
+              <b>The call goes unanswered</b
+              ><span><i>Most callers won't leave a voicemail. They'll call the next company.</i></span>
+            </li>
+            <li data-s="3" style="--i: 2">
+              <b>A text goes out in seconds</b
+              ><span><i>From your business number, before they find someone else.</i></span>
+            </li>
+            <li data-s="4" style="--i: 3">
+              <b>The job gets sorted out</b
+              ><span><i>What's wrong, photos, the address and any price questions.</i></span>
+            </li>
+            <li data-s="5" style="--i: 4">
+              <b>A visit lands on your calendar</b
+              ><span><i>Only times you've left open, picked by the homeowner.</i></span>
+            </li>
+            <li data-s="6" style="--i: 5">
+              <b>You get the summary</b><span><i>One text with the job, address, time and photos.</i></span>
+            </li>
+          </ol>
+          <div class="ctr" id="ctr">
+            <b id="ctrN">0.0</b><span id="ctrL">seconds since the missed call</span>
+          </div>
+          <div class="mode">
+            <span class="dot" id="mdot"></span
+            ><span id="mtxt">Watch the demo, or tap the green button to call.</span>
+          </div>
+          <div class="qr" id="qr" hidden>
+            <p>Quick replies</p>
+            <div id="chips"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="tabs" id="tabs" data-f="p" role="tablist">
+            <button role="tab" aria-selected="true" id="tP" type="button">Homeowner</button>
+            <button role="tab" aria-selected="false" id="tD" type="button">
+              Your app<span class="bd" id="bD" hidden></span>
+            </button>
+            <button role="tab" aria-selected="false" id="tO" type="button">
+              Your phone<span class="bd" id="bO" hidden></span>
+            </button>
+          </div>
+          <div class="stage intro" id="stage" data-s="0" data-f="p">
+            <div class="floor"></div>
+            <!-- homeowner iPhone -->
+            <div class="dev pw" aria-label="Homeowner's phone">
+              <div class="phone">
+                <i class="hw a"></i><i class="hw v1"></i><i class="hw v2"></i><i class="hw p"></i>
+                <div class="bez">
+                  <div class="scr" id="scr" data-ui="call">
+                    <div class="isl" id="isl"><span id="iL"></span><span id="iR"></span></div>
+                    <div class="sb dk" id="sb">
+                      <span id="clock">9:41</span
+                      ><span class="sbi"
+                        ><svg
+                          width="18"
+                          height="12"
+                          viewBox="0 0 18 12"
+                          fill="currentColor"
+                          aria-hidden="true"
+                        >
+                          <rect x="0" y="7.9" width="3.2" height="4.1" rx="1" />
+                          <rect x="4.9" y="5.6" width="3.2" height="6.4" rx="1" />
+                          <rect x="9.8" y="3" width="3.2" height="9" rx="1" />
+                          <rect x="14.7" y="0" width="3.2" height="12" rx="1" /></svg
+                        ><svg
+                          width="17"
+                          height="12"
+                          viewBox="0 0 17 12"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M1.7 4.7a10 10 0 0 1 13.6 0" />
+                          <path d="M4.5 7.5a6 6 0 0 1 8 0" />
+                          <path
+                            d="M8.5 11.2 7.1 9.8a2 2 0 0 1 2.8 0z"
+                            fill="currentColor"
+                            stroke-width="1.3"
+                            stroke-linejoin="round"
+                          /></svg
+                        ><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true">
+                          <rect
+                            x=".6"
+                            y=".6"
+                            width="23.2"
+                            height="11.8"
+                            rx="3.7"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-opacity=".38"
+                            stroke-width="1.1"
+                          />
+                          <rect x="2.3" y="2.3" width="17.6" height="8.4" rx="2.1" fill="currentColor" />
+                          <path
+                            d="M25.3 4.6v3.8c.8-.3 1.3-1 1.3-1.9s-.5-1.6-1.3-1.9z"
+                            fill="currentColor"
+                            fill-opacity=".4"
+                          /></svg
+                      ></span>
+                    </div>
+                    <div class="ban" id="ban" aria-hidden="true">
+                      <div class="ic">
+                        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                          <path
+                            d="M12 3.5c-5 0-9 3.2-9 7.2 0 2.3 1.3 4.3 3.3 5.6-.2 1.2-.8 2.4-1.7 3.3 1.8-.1 3.4-.8 4.6-1.8.9.2 1.8.3 2.8.3 5 0 9-3.2 9-7.2S17 3.5 12 3.5z"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <b><span id="banName">Ridgeline Home Repair</span><em>now</em></b>
+                        <p id="banTxt"></p>
+                      </div>
+                    </div>
+                    <div class="call" id="call">
+                      <div class="cav" id="cav">RH</div>
+                      <div class="ctop">
+                        <div class="cst" id="cst">mobile (555) 010-4477</div>
+                        <h2 id="cname">Ridgeline Home Repair</h2>
+                      </div>
+                      <div class="cgrid hid" id="cgrid">
+                        <div class="cb x" style="--i: 0">
+                          <span
+                            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <path d="M4 9h4l5-4v14l-5-4H4z" />
+                              <path
+                                d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                fill="none"
+                                stroke-linecap="round"
+                              /></svg></span
+                          >speaker
+                        </div>
+                        <div class="cb x" style="--i: 1">
+                          <span
+                            ><svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"
+                              aria-hidden="true"
+                            >
+                              <rect x="3" y="6.5" width="12" height="11" rx="2.5" />
+                              <path d="M15 10.5l6-3.5v10l-6-3.5" /></svg></span
+                          >FaceTime
+                        </div>
+                        <div class="cb x" style="--i: 2">
+                          <span
+                            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <rect x="9" y="3" width="6" height="11" rx="3" />
+                              <path
+                                d="M6 11a6 6 0 0 0 12 0M12 17v4"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                fill="none"
+                                stroke-linecap="round"
+                              />
+                              <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" /></svg></span
+                          >mute
+                        </div>
+                        <div class="cb x" style="--i: 3">
+                          <span
+                            ><svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="10" cy="8" r="3.5" />
+                              <path d="M3.5 19c.8-3.2 3.3-5 6.5-5s5.7 1.8 6.5 5M19 8v6M16 11h6" /></svg></span
+                          >add
+                        </div>
+                        <div class="cb m" style="--i: 4">
+                          <button class="rb" id="callbtn" type="button" aria-label="Call the business">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <path
+                                d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"
+                              />
+                            </svg>
+                          </button>
+                          <div class="lbl" id="ccap">Call</div>
+                        </div>
+                        <div class="cb x" style="--i: 5">
+                          <span
+                            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <circle cx="6" cy="5" r="1.9" />
+                              <circle cx="12" cy="5" r="1.9" />
+                              <circle cx="18" cy="5" r="1.9" />
+                              <circle cx="6" cy="11" r="1.9" />
+                              <circle cx="12" cy="11" r="1.9" />
+                              <circle cx="18" cy="11" r="1.9" />
+                              <circle cx="6" cy="17" r="1.9" />
+                              <circle cx="12" cy="17" r="1.9" />
+                              <circle cx="18" cy="17" r="1.9" />
+                              <circle cx="12" cy="22" r="1.6" /></svg></span
+                          >keypad
+                        </div>
+                      </div>
+                    </div>
+                    <div class="msg" id="msg" hidden>
+                      <div class="mh">
+                        <span class="bk"
+                          ><svg
+                            viewBox="0 0 12 21"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M10 2L2 10.5l8 8.5" /></svg
+                        ></span>
+                        <div class="who">
+                          <div class="av" id="hav">RH</div>
+                          <div class="nm">
+                            <span id="hname">Ridgeline Home Repair</span
+                            ><svg
+                              viewBox="0 0 5 9"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.4"
+                              aria-hidden="true"
+                            >
+                              <path d="M.5.5l4 4-4 4" />
+                            </svg>
+                          </div>
+                        </div>
+                        <span class="vid"
+                          ><svg
+                            viewBox="0 0 26 18"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true"
+                          >
+                            <rect x="1" y="2" width="16" height="14" rx="3.5" />
+                            <path d="M17 7.5l7-4v11l-7-4" /></svg
+                        ></span>
+                      </div>
+                      <div class="ms" id="ms" aria-live="polite"></div>
+                      <form class="ib" id="comp" autocomplete="off">
+                        <button class="plus" id="pbtn" type="button" aria-label="Send a photo">
+                          <svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M8 2v12M2 8h12" />
+                          </svg>
+                        </button>
+                        <input type="file" id="pfile" accept="image/*" hidden />
+                        <div class="fld" id="fld">
+                          <div class="ghost"><span id="ghost"></span></div>
+                          <textarea
+                            id="txt"
+                            rows="1"
+                            placeholder="Text Message"
+                            aria-label="Text message"
+                            enterkeyhint="send"
+                          ></textarea
+                          ><button id="send" type="submit" aria-label="Send">
+                            <svg
+                              viewBox="0 0 14 14"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M7 12V2M2.5 6.5L7 2l4.5 4.5" />
+                            </svg></button
+                          ><span class="mic" aria-hidden="true"
+                            ><svg
+                              viewBox="0 0 14 20"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"
+                            >
+                              <rect
+                                x="4"
+                                y="1"
+                                width="6"
+                                height="11"
+                                rx="3"
+                                fill="currentColor"
+                                stroke="none"
+                              />
+                              <path d="M1.5 9a5.5 5.5 0 0 0 11 0M7 14.5V18.5" /></svg
+                          ></span>
+                        </div>
+                      </form>
+                      <div class="kb" aria-hidden="true"><div class="kbin" id="kbin"></div></div>
+                    </div>
+                    <div class="hi"></div>
+                    <div class="glass"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="sh"></div>
+            </div>
+            <!-- contractor app -->
+            <div class="dev dw" aria-label="Contractor's app">
+              <div class="app">
+                <div class="ah">
+                  <span class="logo"
+                    ><svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="#1a0b04"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 4.5h10v6H8l-3 2.5v-2.5H3z" /></svg></span
+                  ><b id="obiz">Ridgeline Home Repair</b><span class="sub">Leads</span
+                  ><span class="tag"><i></i>Demo</span>
+                </div>
+                <div class="abody">
+                  <div>
+                    <h3>Current lead</h3>
+                    <div id="lead"></div>
+                  </div>
+                  <div>
+                    <h3>This week</h3>
+                    <div class="cal" id="cal"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- owner's phone -->
+            <div class="dev ow" aria-label="Owner's phone">
+              <div class="oph" id="oph">
+                <div class="phone">
+                  <i class="hw a"></i><i class="hw v1"></i><i class="hw v2"></i><i class="hw p"></i>
+                  <div class="bez">
+                    <div class="lock">
+                      <div class="isl" id="oisl">
+                        <span class="oc"
+                          ><span class="lg"
+                            ><svg
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="#1a0b04"
+                              stroke-width="2.4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M3 4.5h10v6H8l-3 2.5v-2.5H3z" /></svg></span></span
+                        ><span class="oc"><i class="odot"></i></span>
+                        <div class="ox">
+                          <span class="lg big"
+                            ><svg
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="#1a0b04"
+                              stroke-width="2.4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M3 4.5h10v6H8l-3 2.5v-2.5H3z" /></svg
+                          ></span>
+                          <div>
+                            <b>New job booked</b>
+                            <p id="oxT"></p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="lsb">
+                        <span class="sbi"
+                          ><svg
+                            width="18"
+                            height="12"
+                            viewBox="0 0 18 12"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <rect x="0" y="7.9" width="3.2" height="4.1" rx="1" />
+                            <rect x="4.9" y="5.6" width="3.2" height="6.4" rx="1" />
+                            <rect x="9.8" y="3" width="3.2" height="9" rx="1" />
+                            <rect x="14.7" y="0" width="3.2" height="12" rx="1" /></svg
+                          ><svg
+                            width="17"
+                            height="12"
+                            viewBox="0 0 17 12"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M1.7 4.7a10 10 0 0 1 13.6 0" />
+                            <path d="M4.5 7.5a6 6 0 0 1 8 0" />
+                            <path
+                              d="M8.5 11.2 7.1 9.8a2 2 0 0 1 2.8 0z"
+                              fill="currentColor"
+                              stroke-width="1.3"
+                              stroke-linejoin="round"
+                            /></svg
+                          ><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true">
+                            <rect
+                              x=".6"
+                              y=".6"
+                              width="23.2"
+                              height="11.8"
+                              rx="3.7"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-opacity=".38"
+                              stroke-width="1.1"
+                            />
+                            <rect x="2.3" y="2.3" width="17.6" height="8.4" rx="2.1" fill="currentColor" />
+                            <path
+                              d="M25.3 4.6v3.8c.8-.3 1.3-1 1.3-1.9s-.5-1.6-1.3-1.9z"
+                              fill="currentColor"
+                              fill-opacity=".4"
+                            /></svg
+                        ></span>
+                      </div>
+                      <div class="lk">
+                        <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true">
+                          <path
+                            d="M2.5 6V4.2a3 3 0 0 1 6 0V6h.7c.7 0 1.3.6 1.3 1.3v5.4c0 .7-.6 1.3-1.3 1.3H1.8C1.1 14 .5 13.4.5 12.7V7.3C.5 6.6 1.1 6 1.8 6zm1.5 0h3V4.2a1.5 1.5 0 0 0-3 0z"
+                          />
+                        </svg>
+                      </div>
+                      <div class="ld" id="ldate"></div>
+                      <div class="lt2" id="ltime">9:41</div>
+                      <div class="nots" id="nots"></div>
+                      <div class="lq">
+                        <span
+                          ><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                            <path d="M8 2h8v4l-2 3v13h-4V9L8 6z" /></svg></span
+                        ><span
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#fff"
+                            stroke-width="1.8"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M3 8a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                            />
+                            <circle cx="12" cy="13" r="3.6" /></svg
+                        ></span>
+                      </div>
+                      <div class="hi"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trade band">
+      <div class="wrap">
+        <div>
+          <h2>See it in another trade</h2>
+          <p>
+            Pick a kind of company and the texts, prices, photos and calendar change to match. To see it with
+            any business name, use Set up for a business at the top.
+          </p>
+        </div>
+        <div class="tg" id="tg">
+          <button type="button" data-t="handyman" aria-pressed="true">
+            <b>Handyman</b><span>Leak under a kitchen sink</span>
+          </button>
+          <button type="button" data-t="hvac" aria-pressed="false">
+            <b>HVAC</b><span>Furnace stopped heating</span>
+          </button>
+          <button type="button" data-t="roofing" aria-pressed="false">
+            <b>Roofing</b><span>Hail damage, missing shingles</span>
+          </button>
+          <button type="button" data-t="plumbing" aria-pressed="false">
+            <b>Plumbing</b><span>Water heater leaking</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <footer class="band">
+      <div class="wrap">
+        Catchline is an interactive demo. The businesses, customers and phone numbers are made up, and no real
+        calls or texts are made. Replies come from a rule-based script, not live AI. Built by Sarim Imran.
+        <a href="https://github.com/KAELVYX/catchline">See the code</a>
+      </div>
+    </footer>
+
+    <dialog id="setup">
+      <form method="dialog" id="sform">
+        <h3>Set up for a business</h3>
+        <p>Enter any business and the demo texts in its name. It's saved in this browser only.</p>
+        <div class="f"><label for="sBiz">Business name</label><input id="sBiz" maxlength="40" /></div>
+        <div class="f">
+          <label for="sOwner">Owner's first name</label><input id="sOwner" maxlength="20" />
+        </div>
+        <div class="f">
+          <label for="sTrade">Trade</label
+          ><select id="sTrade">
+            <option value="handyman">Handyman</option>
+            <option value="hvac">HVAC</option>
+            <option value="roofing">Roofing</option>
+            <option value="plumbing">Plumbing</option>
+          </select>
+        </div>
+        <div class="f"><label for="sCity">City</label><input id="sCity" maxlength="30" /></div>
+        <div class="drow">
+          <button class="btn s" value="cancel" type="submit">Cancel</button
+          ><button class="btn p" value="save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
