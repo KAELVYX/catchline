@@ -416,13 +416,12 @@ function renderLock() {
     want.push([
       "book",
       "c",
-      "Catchline",
-      "New job booked: " +
+      "New job booked",
+      L.slot.label +
+        ". " +
         (L.job || "") +
         ", " +
         L.address +
-        ", " +
-        L.slot.label +
         ". " +
         (L.name || "") +
         ", " +
@@ -472,13 +471,16 @@ function renderLock() {
     const o = $("oph"),
       oi = $("oisl");
     $("oxT").textContent = L.slot ? L.slot.label : "";
+    const my = run;
     o.classList.remove("buzz");
     void o.offsetWidth;
     setTimeout(() => {
+      if (my !== run) return;
       if (!RM.matches) o.classList.add("buzz");
       oi.classList.add("exp");
     }, 450);
     setTimeout(() => {
+      if (my !== run) return;
       oi.classList.remove("exp");
       oi.classList.add("wide");
     }, 3400);
@@ -922,6 +924,7 @@ function restart() {
   busy = false;
   stopTick();
   $("ban").classList.remove("show");
+  $("oisl").classList.remove("wide", "exp");
   fresh();
   calKey = "";
   calBooked = null;

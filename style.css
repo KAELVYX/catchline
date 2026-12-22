@@ -1305,6 +1305,8 @@ h1 .w > span {
 }
 #txt::placeholder {
   color: #a3a3a8;
+  -webkit-text-fill-color: #a3a3a8;
+  opacity: 1;
 }
 #send {
   width: 29px;
@@ -1902,11 +1904,11 @@ h1 .w > span {
 }
 .lt2 {
   text-align: center;
-  font-size: 70px;
+  font-size: 64px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.025em;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 2px 20px rgb(0 0 0/0.15);
 }
@@ -1966,21 +1968,21 @@ h1 .w > span {
 .nt p {
   margin: 1px 0 0;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .lq {
   position: absolute;
-  bottom: 22px;
+  bottom: 18px;
   left: 22px;
   right: 22px;
   display: flex;
   justify-content: space-between;
 }
 .lq span {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: rgb(0 0 0/0.32);
   display: grid;
